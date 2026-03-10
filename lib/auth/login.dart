@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fl05_stylish/auth/register.dart';
+import 'package:fl05_stylish/constants/app_dimentions.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -14,10 +17,15 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       body: Center(
         child: Container(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.fromLTRB(
+            AppDimensions.paddingMedium,
+            AppDimensions.paddingXLarge,
+            AppDimensions.paddingMedium,
+            0,
+          ),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(8.0),
+            borderRadius: BorderRadius.circular(AppDimensions.borderRadius),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.1),
@@ -27,28 +35,40 @@ class _LoginPageState extends State<LoginPage> {
             ],
           ),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Container(
                 alignment: Alignment.topLeft,
-                margin: EdgeInsets.fromLTRB(0, 0, 0, 16),
+                margin: const EdgeInsets.fromLTRB(
+                  0,
+                  0,
+                  0,
+                  AppDimensions.marginMedium,
+                ),
                 child: const Text(
                   "Welcome\nBack!",
-                  style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
-                ),
-              ),
-              TextField(
-                decoration: InputDecoration(
-                  hintText: 'Username or Email',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8.0),
+                  style: TextStyle(
+                    fontSize: AppDimensions.fontSizeXLarge,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
-              const SizedBox(height: 16.0),
+              TextField(
+                decoration: InputDecoration(
+                  prefix: const Icon(Icons.person),
+                  hintText: 'Username or Email',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.borderRadius,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppDimensions.spacingMedium),
               TextField(
                 obscureText: isPasswordVisible,
                 decoration: InputDecoration(
+                  prefix: const Icon(Icons.lock),
                   suffixIcon: IconButton(
                     onPressed: () {
                       setState(() {
@@ -63,11 +83,12 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   hintText: 'Password',
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8.0),
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.borderRadius,
+                    ),
                   ),
                 ),
               ),
-              const SizedBox(height: 16.0),
               Container(
                 alignment: Alignment.centerRight,
                 child: TextButton(
@@ -79,66 +100,105 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
 
-              const SizedBox(height: 16.0),
+              const SizedBox(height: AppDimensions.spacingXLarge),
               ElevatedButton(
                 onPressed: () {},
-                child: const Text('Login'),
+                child: const Text(
+                  'Login',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: AppDimensions.fontSizeLarge,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 50),
+                  backgroundColor: Colors.deepOrange,
+                  minimumSize: const Size(
+                    double.infinity,
+                    AppDimensions.buttonHeight,
+                  ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.0),
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.borderRadius,
+                    ),
                   ),
                 ),
               ),
+              const SizedBox(height: AppDimensions.spacingXLarge),
+
               Text('- OR Connect With -', style: TextStyle(color: Colors.grey)),
-              const SizedBox(height: 16.0),
+              const SizedBox(height: AppDimensions.spacingSmall),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  ElevatedButton(
-                    onPressed: () {},
-                    child: const Text('Google'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
-                      minimumSize: const Size(120, 50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.0),
+                  GestureDetector(
+                    onTap: () {},
+                    child: Container(
+                      padding: const EdgeInsets.all(AppDimensions.iconPadding),
+                      decoration: BoxDecoration(
+                        color: Colors.red[50],
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.red,
+                          width: AppDimensions.borderWidth,
+                        ),
                       ),
+                      child: Icon(FontAwesomeIcons.google, color: Colors.red),
                     ),
                   ),
-                  const SizedBox(width: 16.0),
-                  ElevatedButton(
-                    onPressed: () {},
-                    child: const Text('Apple'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
-                      minimumSize: const Size(120, 50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.0),
+                  const SizedBox(width: AppDimensions.spacingMedium),
+                  GestureDetector(
+                    onTap: () {},
+                    child: Container(
+                      padding: const EdgeInsets.all(AppDimensions.iconPadding),
+                      decoration: BoxDecoration(
+                        color: Colors.red[50],
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.red,
+                          width: AppDimensions.borderWidth,
+                        ),
                       ),
+                      child: Icon(FontAwesomeIcons.apple, color: Colors.black),
                     ),
                   ),
-                  const SizedBox(width: 16.0),
-                  ElevatedButton(
-                    onPressed: () {},
-                    child: const Text('Facebook'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
-                      minimumSize: const Size(120, 50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.0),
+                  const SizedBox(width: AppDimensions.spacingMedium),
+
+                  GestureDetector(
+                    onTap: () {},
+                    child: Container(
+                      padding: const EdgeInsets.all(AppDimensions.iconPadding),
+                      decoration: BoxDecoration(
+                        color: Colors.red[50],
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.red,
+                          width: AppDimensions.borderWidth,
+                        ),
+                      ),
+                      child: Icon(
+                        FontAwesomeIcons.facebook,
+                        color: Colors.blue,
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 16.0),
+              const SizedBox(height: AppDimensions.spacingMedium),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text("Create An Account"),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      // Xử lý sự kiện khi người dùng nhấn vào "Sign Up"
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const RegisterPage(),
+                        ),
+                      );
+                    },
                     child: const Text('Sign Up'),
                     style: TextButton.styleFrom(
                       foregroundColor: Colors.deepOrange,
