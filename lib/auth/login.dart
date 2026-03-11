@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:fl05_stylish/auth/register.dart';
 import 'package:fl05_stylish/constants/app_dimentions.dart';
+import 'package:fl05_stylish/auth/forgot_password.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -53,9 +54,10 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
               ),
+              const SizedBox(height: AppDimensions.spacingMedium),
               TextField(
                 decoration: InputDecoration(
-                  prefix: const Icon(Icons.person),
+                  prefixIcon: const Icon(Icons.person),
                   hintText: 'Username or Email',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(
@@ -64,11 +66,11 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
               ),
-              const SizedBox(height: AppDimensions.spacingMedium),
+              const SizedBox(height: AppDimensions.spacingLarge),
               TextField(
                 obscureText: isPasswordVisible,
                 decoration: InputDecoration(
-                  prefix: const Icon(Icons.lock),
+                  prefixIcon: const Icon(Icons.lock),
                   suffixIcon: IconButton(
                     onPressed: () {
                       setState(() {
@@ -77,8 +79,8 @@ class _LoginPageState extends State<LoginPage> {
                     },
                     icon: Icon(
                       isPasswordVisible
-                          ? Icons.visibility
-                          : Icons.visibility_off,
+                          ? Icons.visibility_off
+                          : Icons.visibility,
                     ),
                   ),
                   hintText: 'Password',
@@ -92,7 +94,14 @@ class _LoginPageState extends State<LoginPage> {
               Container(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ForgotPasswordPage(),
+                      ),
+                    );
+                  },
                   child: Text(
                     'Forgot Password?',
                     style: TextStyle(color: Colors.deepOrange),
@@ -199,7 +208,10 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       );
                     },
-                    child: const Text('Sign Up'),
+                    child: const Text(
+                      'Sign Up',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
                     style: TextButton.styleFrom(
                       foregroundColor: Colors.deepOrange,
                     ),
