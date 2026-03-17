@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl05_stylish/auth/login.dart';
+import 'package:fl05_stylish/pages/homepage.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,8 +15,15 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: LoginPage(),
+      // theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      theme: ThemeData(
+        primarySwatch: Colors.grey,
+        textTheme: const TextTheme(
+          headlineLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          bodyMedium: TextStyle(fontSize: 16),
+        ),
+      ),
+      home: HomePage(),
     );
   }
 }
