@@ -9,11 +9,43 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int mag = 5;
+  double pi = 3.14;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Stylish")),
+      backgroundColor: Colors.grey[100],
+      appBar: AppBar(
+        backgroundColor: Colors.grey[100],
+        actionsPadding: EdgeInsets.fromLTRB(16, 0, 16, 0),
+
+        title: Text(
+          "Stylish",
+          style: TextStyle(
+            color: Colors.blue,
+            fontWeight: FontWeight.bold,
+            fontSize: AppDimensions.fontSizeLarge,
+          ),
+        ),
+        leading: Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(
+            color: Colors.grey[200],
+            shape: BoxShape.circle,
+          ),
+          child: Icon(Icons.menu, color: Colors.black, size: 30),
+        ),
+        actions: [
+          IconButton(
+            onPressed: () {
+              print("Cart clicked");
+            },
+            icon: Icon(Icons.person_3_rounded, color: Colors.black, size: 30),
+          ),
+        ],
+      ),
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.grey[100],
         // currentIndex: currentIndex,
         onTap: (index) {
           setState(() {
@@ -46,71 +78,102 @@ class _HomePageState extends State<HomePage> {
                   hintText: 'Search any product',
                   prefixIcon: Icon(Icons.search),
                   suffixIcon: Icon(Icons.mic),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.borderRadius,
+                    ),
+                  ),
                 ),
               ),
             ),
-            SizedBox(height: 20),
+            SizedBox(height: AppDimensions.spacingSmall),
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: AppDimensions.paddingMedium,
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'All Features',
+                    '52,082+ Iteams',
                     style: TextStyle(
-                      fontSize: AppDimensions.fontSizeLarge,
+                      fontSize: AppDimensions.fontSizeMedium,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          AppDimensions.borderRadius,
-                        ),
-                      ),
-                    ),
-                    onPressed: () {},
+                  Container(
                     child: Row(
                       children: [
-                        Text('Sort'),
-                        Icon(Icons.play_arrow, size: 40),
-                      ],
-                    ),
-                  ),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          AppDimensions.borderRadius,
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppDimensions.borderRadius,
+                              ),
+                            ),
+                          ),
+                          onPressed: () {},
+                          child: Row(
+                            children: [
+                              Text(
+                                'Sort',
+                                style: TextStyle(color: Colors.black),
+                              ),
+                              Transform.rotate(
+                                angle: 90 * pi / 180,
+                                child: Icon(
+                                  Icons.compare_arrows_rounded,
+                                  size: 25,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ),
-                    onPressed: () {},
-                    child: Row(
-                      children: [
-                        Text('Filter'),
-                        Icon(Icons.filter_list, size: 40),
+                        SizedBox(width: AppDimensions.spacingSmall),
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppDimensions.borderRadius,
+                              ),
+                            ),
+                          ),
+                          onPressed: () {},
+                          child: Row(
+                            children: [
+                              Text(
+                                'Filter',
+                                style: TextStyle(color: Colors.black),
+                              ),
+                              Icon(
+                                Icons.filter_list,
+                                size: 25,
+                                color: Colors.black,
+                              ),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(height: 20),
+            SizedBox(height: AppDimensions.spacingSmall),
+
             Container(
               margin: EdgeInsets.symmetric(
                 horizontal: AppDimensions.paddingMedium,
               ),
-              width: double.infinity,
-              height: 200,
+
+              // width: double.infinity,
+              height: 120,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(AppDimensions.borderRadius),
-                color: Colors.grey[200],
+                color: Colors.white,
               ),
               child: ListView(
                 scrollDirection: Axis.horizontal,
@@ -298,9 +361,10 @@ class _HomePageState extends State<HomePage> {
                       ],
                     ),
                     Image(
-                      image: NetworkImage(
-                        'https://cdn.shopify.com/s/files/1/0057/8938/4802/files/desktop_1_360x.png?v=1687334413',
-                      ),
+                      // image: NetworkImage(
+                      //   'https://cdn.shopify.com/s/files/1/0057/8938/4802/files/desktop_1_360x.png?v=1687334413',
+                      // ),
+                      image: Image.asset('assets/invidual/shopping.png').image,
                       width: 150,
                       height: 150,
                     ),
@@ -394,11 +458,12 @@ class _HomePageState extends State<HomePage> {
                     ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.transparent,
+                        backgroundColor: Colors.blue[200],
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
                             AppDimensions.borderRadius,
                           ),
+                          side: BorderSide(color: Colors.white, width: 2),
                         ),
                       ),
                       child: Row(
@@ -408,7 +473,7 @@ class _HomePageState extends State<HomePage> {
                             style: TextStyle(color: Colors.white),
                           ),
                           Icon(
-                            Icons.arrow_right,
+                            Icons.arrow_right_alt,
                             size: 40,
                             color: Colors.white,
                           ),
@@ -419,6 +484,7 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
+
             SizedBox(height: 20),
 
             GridView.builder(
@@ -429,7 +495,7 @@ class _HomePageState extends State<HomePage> {
                 crossAxisCount: 2,
                 crossAxisSpacing: AppDimensions.spacingMedium,
                 mainAxisSpacing: AppDimensions.spacingMedium,
-                childAspectRatio: 0.7,
+                childAspectRatio: 0.6,
               ),
               itemCount: 2,
               itemBuilder: (context, index) {
@@ -509,6 +575,48 @@ class _HomePageState extends State<HomePage> {
                                 ),
                               ),
                               SizedBox(height: 4),
+                              Text(
+                                'Neque porro quisquam est qui dolorem ipsum quia',
+                                maxLines: 2,
+                                softWrap: true,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: AppDimensions.fontSizeSmall,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                              SizedBox(height: 4),
+
+                              Text(
+                                r'$80',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black,
+                                ),
+                              ),
+                              SizedBox(height: AppDimensions.spacingSmall),
+                              Row(
+                                children: [
+                                  Text(
+                                    r'$100',
+                                    style: TextStyle(
+                                      decoration: TextDecoration.lineThrough,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    '20% Off',
+                                    style: TextStyle(
+                                      // decoration: TextDecoration.lineThrough,
+                                      color: Colors.red,
+                                      fontSize: AppDimensions.fontSizeSmall,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: AppDimensions.spacingSmall),
                               Flexible(
                                 child: Row(
                                   children: [
@@ -553,46 +661,7 @@ class _HomePageState extends State<HomePage> {
                                 ),
                               ),
                               SizedBox(height: 4),
-                              Text(
-                                r'$99.99',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.deepOrange,
-                                ),
-                              ),
-                              SizedBox(height: AppDimensions.spacingSmall),
                             ],
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: AppDimensions.paddingSmall,
-                          vertical: AppDimensions.paddingSmall,
-                        ),
-                        child: SizedBox(
-                          width: double.infinity,
-                          height: 36,
-                          child: ElevatedButton(
-                            onPressed: () {},
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.deepOrange,
-                              padding: EdgeInsets.zero,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(
-                                  AppDimensions.borderRadius,
-                                ),
-                              ),
-                            ),
-                            child: Text(
-                              'Add to Cart',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
                           ),
                         ),
                       ),
@@ -659,6 +728,7 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
+            SizedBox(height: AppDimensions.marginMedium),
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: AppDimensions.paddingMedium,
@@ -681,7 +751,6 @@ class _HomePageState extends State<HomePage> {
 
                     SizedBox(width: 10),
 
-                    // Text
                     Expanded(
                       child: Padding(
                         padding: EdgeInsets.all(AppDimensions.paddingSmall),
@@ -713,20 +782,30 @@ class _HomePageState extends State<HomePage> {
                             ElevatedButton(
                               onPressed: () {},
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.deepOrange,
+                                backgroundColor: Colors.red,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(
                                     AppDimensions.borderRadius,
                                   ),
                                 ),
                               ),
-                              child: Text(
-                                'Shop Now',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'Visit Now',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.arrow_forward,
+                                    size: 16,
+                                    color: Colors.white,
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -743,6 +822,10 @@ class _HomePageState extends State<HomePage> {
                 horizontal: AppDimensions.paddingMedium,
               ),
               child: Container(
+                // padding: EdgeInsets.symmetric(
+                //   vertical: AppDimensions.paddingSmall,
+                //   horizontal: AppDimensions.paddingMedium,
+                // ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(
                     AppDimensions.borderRadius,
@@ -768,7 +851,7 @@ class _HomePageState extends State<HomePage> {
                           children: [
                             Icon(
                               Icons.calendar_month,
-                              size: 40,
+                              size: 30,
                               color: Colors.white,
                             ),
                             Text(
@@ -793,11 +876,12 @@ class _HomePageState extends State<HomePage> {
                     ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.transparent,
+                        backgroundColor: Colors.blue[200],
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
                             AppDimensions.borderRadius,
                           ),
+                          side: BorderSide(color: Colors.white, width: 2),
                         ),
                       ),
                       child: Row(
@@ -807,7 +891,7 @@ class _HomePageState extends State<HomePage> {
                             style: TextStyle(color: Colors.white),
                           ),
                           Icon(
-                            Icons.arrow_right,
+                            Icons.arrow_right_alt,
                             size: 40,
                             color: Colors.white,
                           ),
@@ -826,7 +910,7 @@ class _HomePageState extends State<HomePage> {
                 crossAxisCount: 2,
                 crossAxisSpacing: AppDimensions.spacingMedium,
                 mainAxisSpacing: AppDimensions.spacingMedium,
-                childAspectRatio: 0.7,
+                childAspectRatio: 0.6,
               ),
               itemCount: 2,
               itemBuilder: (context, index) {
@@ -906,6 +990,48 @@ class _HomePageState extends State<HomePage> {
                                 ),
                               ),
                               SizedBox(height: 4),
+                              Text(
+                                'Neque porro quisquam est qui dolorem ipsum quia',
+                                maxLines: 2,
+                                softWrap: true,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: AppDimensions.fontSizeSmall,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                              SizedBox(height: 4),
+
+                              Text(
+                                r'$80',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black,
+                                ),
+                              ),
+                              SizedBox(height: AppDimensions.spacingSmall),
+                              Row(
+                                children: [
+                                  Text(
+                                    r'$100',
+                                    style: TextStyle(
+                                      decoration: TextDecoration.lineThrough,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    '20% Off',
+                                    style: TextStyle(
+                                      // decoration: TextDecoration.lineThrough,
+                                      color: Colors.red,
+                                      fontSize: AppDimensions.fontSizeSmall,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: AppDimensions.spacingSmall),
                               Flexible(
                                 child: Row(
                                   children: [
@@ -950,46 +1076,7 @@ class _HomePageState extends State<HomePage> {
                                 ),
                               ),
                               SizedBox(height: 4),
-                              Text(
-                                r'$99.99',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.deepOrange,
-                                ),
-                              ),
-                              SizedBox(height: AppDimensions.spacingSmall),
                             ],
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: AppDimensions.paddingSmall,
-                          vertical: AppDimensions.paddingSmall,
-                        ),
-                        child: SizedBox(
-                          width: double.infinity,
-                          height: 36,
-                          child: ElevatedButton(
-                            onPressed: () {},
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.deepOrange,
-                              padding: EdgeInsets.zero,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(
-                                  AppDimensions.borderRadius,
-                                ),
-                              ),
-                            ),
-                            child: Text(
-                              'Add to Cart',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
                           ),
                         ),
                       ),
@@ -998,84 +1085,99 @@ class _HomePageState extends State<HomePage> {
                 );
               },
             ),
-            Container(
-              padding: EdgeInsets.all(AppDimensions.paddingSmall),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(AppDimensions.borderRadius),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 4,
-                    offset: Offset(0, 2),
-                  ),
-                ],
+            //
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppDimensions.paddingMedium,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Image(
-                  //   image: Image.network(
-                  //     'https://cdn.shopify.com/s/files/1/0057/8938/4802/files/desktop_1_360x.png?v=1687334413',
-                  //   ).image,
-                  // ),
-                  ClipRRect(
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(AppDimensions.borderRadius),
-                      topRight: Radius.circular(AppDimensions.borderRadius),
-                    ),
-                    child: Container(
-                      width: double.infinity,
-                      height: 120,
-                      color: Colors.grey[300],
-                      child: Icon(Icons.image, size: 50, color: Colors.grey),
-                    ),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(AppDimensions.borderRadius),
+                    topRight: Radius.circular(AppDimensions.borderRadius),
                   ),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          children: [
-                            Text(
-                              'New Arrival',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            SizedBox(height: 4),
-                            Text(
-                              'Summer’ 25 Collections',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey,
-                              ),
-                            ),
-                          ],
-                        ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Image(
+                    //   image: Image.network(
+                    //     'https://cdn.shopify.com/s/files/1/0057/8938/4802/files/desktop_1_360x.png?v=1687334413',
+                    //   ).image,
+                    // ),
+                    ClipRRect(
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(AppDimensions.borderRadius),
+                        topRight: Radius.circular(AppDimensions.borderRadius),
                       ),
-                      ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.deepOrange,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              AppDimensions.borderRadius,
+                      child: Container(
+                        width: double.infinity,
+                        height: 120,
+                        color: Colors.grey[300],
+                        child: Icon(Icons.image, size: 50, color: Colors.grey),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(AppDimensions.paddingSmall),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'New Arrival',
+                                  style: TextStyle(
+                                    fontSize: AppDimensions.fontSizeLarge,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                SizedBox(height: 4),
+                                Text(
+                                  'Summer’ 25 Collections',
+                                  style: TextStyle(
+                                    fontSize: AppDimensions.fontSizeMedium,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ),
-                        child: Text(
-                          'View All',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
+                          ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.deepOrange,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  AppDimensions.borderRadius,
+                                ),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                Text(
+                                  'View All',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: AppDimensions.fontSizeMedium,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.arrow_forward,
+                                  size: 16,
+                                  color: Colors.white,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
+                        ],
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
