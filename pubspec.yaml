@@ -90,3 +90,5 @@ flutter:
 
   assets:
     - assets/invidual/
+    - assets/products/
+    - assets/logo/

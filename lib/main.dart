@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fl05_stylish/auth/login.dart';
 import 'package:fl05_stylish/pages/homepage.dart';
 import 'package:fl05_stylish/pages/trending_page.dart';
+import 'package:fl05_stylish/pages/shop_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -24,7 +25,7 @@ class MyApp extends StatelessWidget {
           bodyMedium: TextStyle(fontSize: 16),
         ),
       ),
-      home: TrendingPage(),
+      home: ShopPage(),
     );
   }
 }

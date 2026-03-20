@@ -101,63 +101,58 @@ class _HomePageState extends State<HomePage> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  Container(
-                    child: Row(
-                      children: [
-                        TextButton(
-                          style: TextButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                AppDimensions.borderRadius,
-                              ),
+                  Row(
+                    children: [
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppDimensions.borderRadius,
                             ),
-                          ),
-                          onPressed: () {},
-                          child: Row(
-                            children: [
-                              Text(
-                                'Sort',
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              Transform.rotate(
-                                angle: 90 * pi / 180,
-                                child: Icon(
-                                  Icons.compare_arrows_rounded,
-                                  size: 25,
-                                  color: Colors.black,
-                                ),
-                              ),
-                            ],
                           ),
                         ),
-                        SizedBox(width: AppDimensions.spacingSmall),
-                        TextButton(
-                          style: TextButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                AppDimensions.borderRadius,
-                              ),
-                            ),
-                          ),
-                          onPressed: () {},
-                          child: Row(
-                            children: [
-                              Text(
-                                'Filter',
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              Icon(
-                                Icons.filter_list,
+                        onPressed: () {},
+                        child: Row(
+                          children: [
+                            Text('Sort', style: TextStyle(color: Colors.black)),
+                            Transform.rotate(
+                              angle: 90 * pi / 180,
+                              child: Icon(
+                                Icons.compare_arrows_rounded,
                                 size: 25,
                                 color: Colors.black,
                               ),
-                            ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(width: AppDimensions.spacingSmall),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppDimensions.borderRadius,
+                            ),
                           ),
                         ),
-                      ],
-                    ),
+                        onPressed: () {},
+                        child: Row(
+                          children: [
+                            Text(
+                              'Filter',
+                              style: TextStyle(color: Colors.black),
+                            ),
+                            Icon(
+                              Icons.filter_list,
+                              size: 25,
+                              color: Colors.black,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

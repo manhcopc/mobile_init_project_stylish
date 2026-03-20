@@ -242,7 +242,7 @@ class _TrendingPageState extends State<TrendingPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Product Name ${index + 1}',
+                                'Product Name ',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
